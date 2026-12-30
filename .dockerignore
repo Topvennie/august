@@ -1,0 +1,7 @@
+.git
+.venv
+.env
+data
+.opencode
+.ruff_cache
+**/__pycache__

@@ -6,12 +6,53 @@ readme = "README.md"
 authors = [{ name = "Vincent Vallaeys", email = "vincent@vallaeys.com" }]
 requires-python = ">=3.15.3"
 dependencies = [
+    "aiosqlite>=0.22",
+    "alembic>=1.20",
     "discord-py>=2.7.1",
+    "sqlalchemy[asyncio]>=2.1",
+    "tzdata>=2026.6",
 ]
 
 [project.scripts]
-health-scoreboard = "health_scoreboard:main"
+health-scoreboard = "app:main"
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["app", "bot", "config", "storage"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.15"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "ruff>=0.17",
+]
+
+[tool.alembic]
+script_location = "%(here)s/src/storage/migrations"
+
+[[tool.alembic.post_write_hooks]]
+name = "ruff_check"
+type = "exec"
+executable = "%(here)s/.venv/bin/ruff"
+options = "check --fix REVISION_SCRIPT_FILENAME"
+
+[[tool.alembic.post_write_hooks]]
+name = "ruff_format"
+type = "exec"
+executable = "%(here)s/.venv/bin/ruff"
+options = "format REVISION_SCRIPT_FILENAME"
