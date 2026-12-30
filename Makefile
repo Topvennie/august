@@ -14,7 +14,7 @@ check: lint typecheck
 	uv run ruff format --check .
 
 run:
-	uv run --env-file .env health-scoreboard
+	uv run --env-file .env august
 
 migrate:
 	uv run --env-file .env alembic upgrade head

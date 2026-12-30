@@ -5,7 +5,7 @@ import os
 from dataclasses import dataclass
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-_DEFAULT_DB_URL = "sqlite+aiosqlite:///data/health-scoreboard.db"
+_DEFAULT_DB_URL = "sqlite+aiosqlite:///data/august.db"
 _LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 
 

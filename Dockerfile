@@ -17,4 +17,4 @@ COPY --from=builder /app /app
 ENV PATH="/app/.venv/bin:$PATH" \
   PYTHONUNBUFFERED=1
 USER app
-CMD ["sh", "-c", "alembic upgrade head && exec health-scoreboard"]
+CMD ["sh", "-c", "alembic upgrade head && exec august"]

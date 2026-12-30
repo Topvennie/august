@@ -1,6 +1,15 @@
-# Health Scoreboard
+# August
 
-A discord bot to compete with your friends using the google health stats
+The August batch project
+
+## Features
+
+- A Discord bot
+
+## Requirements
+
+- Python, the version in [`.tool-versions`](./.tool-versions)
+- [`uv`](https://docs.astral.sh/uv/), the package manager
 
 ## Create the Discord bot
 
@@ -11,43 +20,38 @@ A discord bot to compete with your friends using the google health stats
 
 Use a separate bot (its own token and test server) for development.
 
+## Environment variables
+
+Copy `.env.example` to `.env` and fill it in.
+
+| Name | Required / default | Description |
+| --- | --- | --- |
+| `DISCORD_TOKEN` | required | Token of the Discord bot |
+| `DISCORD_GUILD_ID` | required | ID of the Discord server the bot runs in (a positive integer) |
+| `TZ` | required | IANA timezone for all day and week calculations, e.g. `Europe/Brussels` |
+| `LOG_LEVEL` | `INFO` | One of `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL` (case-insensitive) |
+| `DATABASE_URL` | `sqlite+aiosqlite:///data/august.db` | SQLAlchemy URL of the SQLite database. `compose.yaml` sets it to `/data/august.db` |
+
+If a variable is missing or invalid, the bot logs every problem at once and exits with code 1.
+
 ## Dev setup
 
-1. Install the Python version from [the tool versions file](./.tool-versions) and the [`uv`](https://docs.astral.sh/uv/) package manager.
+1. Install the [requirements](#requirements).
 2. Install the dependencies: `uv sync`
 3. Create your env file: `cp .env.example .env`, then fill it in (see [Environment variables](#environment-variables)).
 4. Create the database: `make migrate`
 5. Start the bot: `make run` (stop it with Ctrl+C)
 
-## Commands
-
-| Command | What it does |
-|---|---|
-| `/ping` | Checks that the bot is online and shows its latency (only you see the reply) |
-
 ## Make targets
 
+The most used targets are below. See the [`Makefile`](./Makefile) for the full list.
+
 | Target | What it does |
-|---|---|
-| `make format` | Sorts imports and formats the code with ruff (writes files) |
-| `make lint` | Lints the code with ruff |
-| `make typecheck` | Type-checks the code with pyright (strict) |
-| `make check` | Format check, lint and type check; must pass before a change is done |
+| --- | --- |
 | `make run` | Starts the bot with the variables from `.env` |
-| `make migrate` | Applies the database migrations (`alembic upgrade head`) with the variables from `.env` |
+| `make migrate` | Applies the database migrations with the variables from `.env` |
+| `make check` | Lint, type check and format check; must pass before a change is done |
 | `make revision m="message"` | Generates a new Alembic migration from the models |
-
-## Environment variables
-
-| Name | Required / default | Description |
-|---|---|---|
-| `DISCORD_TOKEN` | required | Token of the Discord bot |
-| `DISCORD_GUILD_ID` | required | ID of the Discord server the bot runs in (a positive integer) |
-| `TZ` | required | IANA timezone for all day and week calculations, e.g. `Europe/Brussels` |
-| `LOG_LEVEL` | `INFO` | One of `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL` (case-insensitive) |
-| `DATABASE_URL` | `sqlite+aiosqlite:///data/health-scoreboard.db` | SQLAlchemy URL of the SQLite database. `compose.yaml` sets it to `/data/health-scoreboard.db` |
-
-If a variable is missing or invalid, the bot logs every problem at once and exits with code 1.
 
 ## Docker
 
