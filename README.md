@@ -19,6 +19,12 @@ Use a separate bot (its own token and test server) for development.
 4. Create the database: `make migrate`
 5. Start the bot: `make run` (stop it with Ctrl+C)
 
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/ping` | Checks that the bot is online and shows its latency (only you see the reply) |
+
 ## Make targets
 
 | Target | What it does |

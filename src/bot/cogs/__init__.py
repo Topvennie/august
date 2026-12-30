@@ -1,0 +1,1 @@
+EXTENSIONS = ("bot.cogs.ping",)
