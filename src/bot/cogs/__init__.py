@@ -1,1 +1,3 @@
-EXTENSIONS = ("bot.cogs.ping",)
+from bot.cogs.extensions import EXTENSIONS
+
+__all__ = ["EXTENSIONS"]

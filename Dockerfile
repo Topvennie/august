@@ -17,4 +17,5 @@ COPY --from=builder /app /app
 ENV PATH="/app/.venv/bin:$PATH" \
   PYTHONUNBUFFERED=1
 USER app
+EXPOSE 8080
 CMD ["sh", "-c", "alembic upgrade head && exec august"]

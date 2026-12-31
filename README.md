@@ -5,6 +5,8 @@ The August batch project
 ## Features
 
 - A Discord bot
+- A web server
+- Sync certain Google Health data
 
 ## Requirements
 
@@ -20,6 +22,18 @@ The August batch project
 
 Use a separate bot (its own token and test server) for development.
 
+## Set up Google Health
+
+1. In [Google Cloud](https://console.cloud.google.com/), create a project and enable the [**Google Health API**](https://console.developers.google.com/apis/library/health.googleapis.com).
+2. On the **OAuth consent screen**, set **User type: External** and add these scopes:
+   - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly`
+   - `https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly`
+   - `https://www.googleapis.com/auth/googlehealth.profile.readonly`
+
+   Under **Test users**, add the Google accounts.
+3. Create an **OAuth client ID** of type **Web application**, with redirect URI `PUBLIC_URL/oauth2/callback` (for local development, `http://localhost:8080/oauth2/callback`). Copy the ID and secret into `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in your `.env`.
+4. While the app is in **Testing**, Google expires refresh tokens after 7 days. To prevent that set the publishing status to **In production**.
+
 ## Environment variables
 
 Copy `.env.example` to `.env` and fill it in.
@@ -28,6 +42,10 @@ Copy `.env.example` to `.env` and fill it in.
 | --- | --- | --- |
 | `DISCORD_TOKEN` | required | Token of the Discord bot |
 | `DISCORD_GUILD_ID` | required | ID of the Discord server the bot runs in (a positive integer) |
+| `GOOGLE_CLIENT_ID` | required | OAuth client ID of the Google Cloud project (see [Set up Google Health](#set-up-google-health)) |
+| `GOOGLE_CLIENT_SECRET` | required | OAuth client secret of that client |
+| `PUBLIC_URL` | required | Public base URL where Google redirects to after sign-in, e.g. `https://august.example.com`. The redirect URI is `PUBLIC_URL/oauth2/callback` |
+| `WEB_PORT` | `8080` | Port of the OAuth callback web server |
 | `TZ` | required | IANA timezone for all day and week calculations, e.g. `Europe/Brussels` |
 | `LOG_LEVEL` | `INFO` | One of `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL` (case-insensitive) |
 | `DATABASE_URL` | `sqlite+aiosqlite:///data/august.db` | SQLAlchemy URL of the SQLite database. `compose.yaml` sets it to `/data/august.db` |
@@ -58,5 +76,7 @@ The most used targets are below. See the [`Makefile`](./Makefile) for the full l
 1. Create your env file: `cp .env.example .env`, then fill it in.
 2. Create the data directory: `mkdir -p data`. It must be writable by UID 1000, the user the container runs as.
 3. Build and start the bot: `docker compose up -d --build`
+
+The container publishes `WEB_PORT` (default `8080`) for the OAuth callback (see [Set up Google Health](#set-up-google-health)).
 
 Migrations run automatically every time the container starts. Follow the logs with `docker compose logs -f bot`.
