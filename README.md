@@ -71,11 +71,13 @@ The most used targets are below. See the [`Makefile`](./Makefile) for the full l
 | `make check` | Lint, type check and format check; must pass before a change is done |
 | `make revision m="message"` | Generates a new Alembic migration from the models |
 
-## Docker
+## Production
 
-1. Create your env file: `cp .env.example .env`, then fill it in.
-2. Create the data directory: `mkdir -p data`. It must be writable by UID 1000, the user the container runs as.
-3. Build and start the bot: `docker compose up -d --build`
+Every push to `main` publishes the image `ghcr.io/topvennie/august:latest`. To deploy, copy [`compose.yaml`](./compose.yaml) to the server and next to it:
+
+1. Create your env file from [`.env.example`](./.env.example) and fill it in.
+2. Create the data directory: `mkdir -p data`. It must be writable by UID 1000, the user the container runs as. It holds the database.
+3. Start the bot: `docker compose up -d`. To update, run `docker compose pull && docker compose up -d`.
 
 The container publishes `WEB_PORT` (default `8080`) for the OAuth callback (see [Set up Google Health](#set-up-google-health)).
 

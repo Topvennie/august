@@ -1,6 +1,6 @@
 services:
   bot:
-    build: .
+    image: ghcr.io/topvennie/august:latest
     env_file: .env
     ports:
       - "${WEB_PORT:-8080}:${WEB_PORT:-8080}"
